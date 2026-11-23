@@ -33,7 +33,8 @@ Cubre solo el almacenamiento de plantillas: subida, costos por tamaño, formato 
 Cosas que se dan por hipótesis y cada ejercicio debe verificar y anotar:
 
 - El servicio antes llamado ArDrive Turbo ahora se gestiona desde `console.ar.io`: nombre actual, SDK y endpoints.
-- Existe un umbral de subida gratuita por tamaño (se recuerda cerca de 100 KiB). Valor real y condiciones por confirmar.
+- **Umbral gratuito (visto en https://console.ar.io/pricing el 2026-11-19, v4.11.3 de la consola):** "Files under 105 KiB upload free". Condiciones por confirmar (¿requiere cuenta o créditos? ¿límite diario o mensual? ¿cuenta el tamaño con etiquetas?).
+- **Precio de referencia en la misma página, a la misma fecha:** 1 GiB = USD 52,24 = 13,83 créditos (la página no muestra más tarifas sin iniciar sesión). Es un dato de pantalla, no una medición: el ejercicio 02 debe cotizar con el SDK.
 - Existe un entorno de pruebas sin costo real. Por confirmar si existe y cómo se usa.
 - El id de un item subido decodifica a 32 bytes (base64url de 43 caracteres). Por confirmar.
 - Los items subidos por el servicio se sirven desde varios gateways. Por confirmar cuáles y con qué demora.

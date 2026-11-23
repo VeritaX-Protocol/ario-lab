@@ -24,7 +24,7 @@ Medir cuánto cuesta subir una plantilla según su tamaño, hallar dónde termin
 
 ### Tamaños a medir
 
-Aproximadamente 20, 50, 100, 150, 200, 300 y 500 KB. Incluir uno justo debajo y otro justo encima del umbral gratuito declarado.
+Aproximadamente 20, 50, 100, 150, 200, 300 y 500 KB. La página de precios declara gratis lo que pese **menos de 105 KiB** (ver `LEEME.md`), así que incluir también 100 KiB, 104 KiB, 105 KiB y 106 KiB para hallar el borde exacto y ver si las etiquetas cuentan en el tamaño.
 
 ### Pasos
 

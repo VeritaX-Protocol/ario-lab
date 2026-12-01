@@ -1,6 +1,13 @@
-# Ejercicio 06: plantilla con variables, vista previa y PDF
+# Ejercicio 09: plantilla con variables, vista previa y PDF
 
-**Bloque:** consola + navegador mínimo | **Dificultad:** media | **Tiempo:** 3 a 4 h | **Depende de:** 05
+**Bloque:** consola + navegador mínimo | **Dificultad:** media | **Tiempo:** 3 a 4 h | **Depende de:** 08
+
+| Ficha | |
+|---|---|
+| Piezas | Ninguna de Arweave |
+| Librería | PDF (se elige con el usuario) |
+| Red | Sin red |
+| ¿Se ve en ArDrive? | No aplica |
 
 ## Objetivo
 
@@ -16,11 +23,11 @@ Validar que las variables de una plantilla corresponden una a una con los campos
 
 ### Archivos a crear
 
-- `resultados/06-plantilla-variables/datos-entrada.json` (schema de ejemplo con campos, p. ej. `curso`, `entidad`, `fecha`, `horas`, más `nombre` y `cedula` como datos de la base; **todo inventado**)
-- `resultados/06-plantilla-variables/src/variables.ts` (extraer `{{campo}}` y validar contra el schema)
-- `resultados/06-plantilla-variables/src/rellenar.ts` (sustituir con escape XML)
-- `resultados/06-plantilla-variables/scripts/vista-previa.ts`
-- `resultados/06-plantilla-variables/test/*.test.ts`
+- `resultados/09-plantilla-variables/datos-entrada.json` (schema de ejemplo con campos, p. ej. `curso`, `entidad`, `fecha`, `horas`, más `nombre` y `cedula` como datos de la base; **todo inventado**)
+- `resultados/09-plantilla-variables/src/variables.ts` (extraer `{{campo}}` y validar contra el schema)
+- `resultados/09-plantilla-variables/src/rellenar.ts` (sustituir con escape XML)
+- `resultados/09-plantilla-variables/scripts/vista-previa.ts`
+- `resultados/09-plantilla-variables/test/*.test.ts`
 
 ### Antes de empezar
 

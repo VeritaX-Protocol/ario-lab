@@ -1,47 +1,52 @@
-# Ejercicio 01: subir un SVG y leerlo
+# Ejercicio 01: subida directa con Turbo (el contraste)
 
 **Bloque:** consola | **Dificultad:** baja | **Tiempo:** 1 a 2 h | **Depende de:** 00
 
+| Ficha | |
+|---|---|
+| Piezas | Turbo, gateway del sandbox |
+| Librería | `@ardrive/turbo-sdk` |
+| Red | Sandbox |
+| ¿Se ve en ArDrive? | **No se espera:** no se crean datos ArFS |
+
 ## Objetivo
 
-Subir una plantilla SVG de prueba con etiquetas, obtener su id y leerla de vuelta.
+Subir un SVG con Turbo "a secas" para entender qué es el transporte y qué le falta para ser un archivo de ArDrive. **No es el camino del producto.**
 
 ## Qué vas a entender
 
-- Qué devuelve una subida (id, tamaño, costo) y cuánto tarda en estar disponible.
-- Para qué sirven las etiquetas y cómo se busca por ellas.
-- Que lo subido es permanente y público.
+- Qué devuelve una subida y cómo se lee por id.
+- Para qué sirven las etiquetas.
+- Que tener un id no es lo mismo que tener un archivo en ArDrive.
 
 ## Instrucciones para Claude Code
 
-### Archivos a crear
+### Archivos a crear (en `resultados/01-subida-turbo/`)
 
-- `resultados/01-subida-svg/datos-entrada.json` (copia de configuración del 00; anotar origen)
-- `resultados/01-subida-svg/plantilla-ejemplo.svg` (inventada, pequeña, con 3 variables: `{{titulo}}`, `{{entidad}}`, `{{fecha}}`; **sin datos personales**)
-- `resultados/01-subida-svg/scripts/subir.ts`
-- `resultados/01-subida-svg/scripts/leer.ts`
-- `resultados/01-subida-svg/scripts/buscar.ts`
+- `plantilla-ejemplo.svg` (inventada, con `{{titulo}}`, `{{entidad}}`, `{{fecha}}`; sin datos personales)
+- `scripts/subir.ts`, `scripts/leer.ts`, `scripts/etiquetas.ts`
 
 ### Pasos
 
-1. Mostrar el SVG al usuario y **pedir confirmación** antes de subirlo.
-2. Subir con etiquetas: `Content-Type: image/svg+xml`, `App-Name`, `Kind: certificate-template`, `Template-Version`. Verificar los nombres de etiquetas recomendados.
-3. Guardar en un archivo de salida el id, el tamaño y el costo reportado.
-4. Leer el SVG por el id y comparar byte a byte con el original.
-5. Buscar la plantilla por etiqueta con la consulta GraphQL del gateway y comprobar que aparece.
+1. Pasar por la guarda de red.
+2. Mostrar el SVG al usuario y pedir confirmación.
+3. Subir con `Content-Type: image/svg+xml` y una etiqueta propia del laboratorio.
+4. Leer por id desde el gateway del sandbox y comparar byte a byte.
+5. Consultar por GraphQL las etiquetas del item y confirmar que **no** tiene las de ArFS (`Drive-Id`, `File-Id`, `Entity-Type`, etc.; verificar los nombres en la especificación ArFS).
+6. Subir el mismo archivo dos veces y comparar los ids.
 
 ## Criterio de éxito
 
-- El SVG leído es idéntico al subido.
-- La búsqueda por etiquetas lo encuentra, y se anota cuánto tardó en aparecer.
+- El contenido leído es idéntico al subido.
+- Queda documentado qué etiquetas faltan para que sea un archivo ArFS.
 - `npx tsc --noEmit` pasa.
 
 ## Preguntas de comprensión
 
-1. ¿Qué pasa si subo la misma plantilla dos veces? ¿Genera el mismo id?
-2. ¿Qué etiquetas necesitaría el catálogo de "diseños previos" para buscar por entidad o por schema?
-3. ¿Qué significa para el producto que la subida no se pueda borrar?
+1. ¿Qué sabe Turbo sobre carpetas y nombres de archivo?
+2. ¿Por qué ArDrive no podría listar este item en una unidad?
+3. ¿Cuándo dejará de estar disponible este id?
 
 ## Qué anotar
 
-Id obtenido, tiempos de disponibilidad, etiquetas usadas y si subir lo mismo dos veces repite el id.
+Id, tiempo hasta poder leerlo, etiquetas presentes y ausentes, y el resultado de subirlo dos veces.

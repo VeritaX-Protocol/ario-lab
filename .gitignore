@@ -1,3 +1,6 @@
 node_modules
 .env.local
 *.db
+# llaves de Arweave y Base: nunca se suben
+wallets/
+*.jwk.json

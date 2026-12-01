@@ -1,48 +1,47 @@
-# Ejercicio 04: gateways, caché y verificación de hash
+# Ejercicio 07: lectura, gateways, hash y caché
 
-**Bloque:** consola | **Dificultad:** media | **Tiempo:** 2 h | **Depende de:** 01
+**Bloque:** consola | **Dificultad:** media | **Tiempo:** 2 a 3 h | **Depende de:** 02, 03
+
+| Ficha | |
+|---|---|
+| Piezas | Gateways ar.io |
+| Librería | Wayfinder (verificar el paquete vigente en docs.ar.io) |
+| Red | Sandbox |
+| ¿Se ve en ArDrive? | No aplica: el visor lee por id, sin pasar por la app de ArDrive |
 
 ## Objetivo
 
-Leer una plantilla desde varios gateways con respaldo automático, verificar su hash y guardarla en caché, para no depender de un solo servidor.
-
-## Qué vas a entender
-
-- Que los datos son permanentes pero el acceso HTTP depende de los gateways.
-- Cómo se comportan varios gateways en latencia y disponibilidad.
-- Por qué el hash del contenido descargado debe verificarse siempre.
+Cargar una plantilla por su id de datos con respaldo entre gateways, verificar su integridad y guardarla en caché.
 
 ## Instrucciones para Claude Code
 
-### Archivos a crear
+### Archivos a crear (en `resultados/07-lectura-gateways/`)
 
-- `resultados/04-gateways-hash/datos-entrada.json` (id y hash SHA-256 de la plantilla del 01; anotar origen)
-- `resultados/04-gateways-hash/src/leer.ts` (`leerPlantilla(id)`: prueba gateways en orden, verifica hash, usa caché)
-- `resultados/04-gateways-hash/scripts/medir-gateways.ts`
-- `resultados/04-gateways-hash/test/leer.test.ts`
+- `datos-entrada.json` (id de datos y SHA-256 de la plantilla; origen anotado)
+- `src/leer.ts` (`leerPlantilla(id)`), `scripts/medir.ts`, `test/leer.test.ts`
 
 ### Pasos
 
-1. Listar al menos dos gateways desde configuración (verificar los vigentes en la documentación de ar.io).
-2. Medir latencia y éxito de cada uno en varias lecturas.
-3. Implementar `leerPlantilla` con orden de gateways, tiempo máximo por intento y paso al siguiente si falla.
-4. Verificar el hash SHA-256 del contenido contra el esperado. Si no coincide, **rechazar** y probar otro gateway.
-5. Cachear en disco local por id (el id es inmutable, así que la caché no caduca).
-6. Pruebas con gateways simulados: uno caído, uno lento y uno que devuelve contenido alterado.
+1. Revisar qué ofrece Wayfinder: selección de gateway, failover y verificación. Usarlo en lo que cubra y no reimplementarlo.
+2. El sandbox tiene un solo gateway: probar el failover con **gateways simulados** (caído, lento y con contenido alterado).
+3. Anotar que el sandbox responde `x-ar-io-verified: false`, por lo que la verificación propia de la red no se puede validar allí.
+4. Verificar siempre el SHA-256 contra el esperado y rechazar si no coincide.
+5. Tiempo máximo por intento y límite de tamaño de la respuesta.
+6. Caché local por id de datos (el contenido de ese id no cambia).
 
 ## Criterio de éxito
 
-- Con el primer gateway caído, la lectura se completa con el siguiente.
-- Un contenido alterado se rechaza por hash.
-- Segunda lectura sale de la caché sin red.
+- Con el primer gateway caído, la lectura se completa con otro.
+- Un contenido alterado o demasiado grande se rechaza.
+- La segunda lectura sale de la caché, sin red.
 - `npx tsc --noEmit` pasa.
 
 ## Preguntas de comprensión
 
-1. ¿Qué pasa con los certificados ya emitidos si desaparece un gateway?
+1. ¿Qué pasa con los certificados emitidos si desaparece un gateway?
 2. ¿Dónde viviría la caché en producción?
 3. ¿Quién guarda el hash esperado: la cadena o la base de datos?
 
 ## Qué anotar
 
-Latencias por gateway, comportamiento ante fallos y dónde debe guardarse el hash esperado.
+Qué cubre Wayfinder, latencias, fallos y dónde debe vivir el hash.

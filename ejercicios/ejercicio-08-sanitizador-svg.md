@@ -1,6 +1,13 @@
-# Ejercicio 05: SVG no confiable y render seguro
+# Ejercicio 08: SVG no confiable y render seguro
 
 **Bloque:** consola + navegador mínimo | **Dificultad:** media | **Tiempo:** 2 a 3 h | **Depende de:** –
+
+| Ficha | |
+|---|---|
+| Piezas | Ninguna de Arweave |
+| Librería | Saneador (se elige con el usuario) |
+| Red | Sin red |
+| ¿Se ve en ArDrive? | No aplica |
 
 ## Objetivo
 
@@ -16,10 +23,10 @@ Tratar la plantilla como código no confiable: definir qué se permite en un SVG
 
 ### Archivos a crear
 
-- `resultados/05-sanitizador-svg/src/sanear.ts` (`sanearSvg(entrada): { svg, rechazos }`)
-- `resultados/05-sanitizador-svg/casos/` (un SVG por caso malicioso y un par de plantillas legítimas)
-- `resultados/05-sanitizador-svg/test/sanear.test.ts`
-- `resultados/05-sanitizador-svg/scripts/render-aislado.ts` (página mínima que muestra el SVG saneado en un iframe con `sandbox` y CSP)
+- `resultados/08-sanitizador-svg/src/sanear.ts` (`sanearSvg(entrada): { svg, rechazos }`)
+- `resultados/08-sanitizador-svg/casos/` (un SVG por caso malicioso y un par de plantillas legítimas)
+- `resultados/08-sanitizador-svg/test/sanear.test.ts`
+- `resultados/08-sanitizador-svg/scripts/render-aislado.ts` (página mínima que muestra el SVG saneado en un iframe con `sandbox` y CSP)
 
 ### Antes de empezar
 

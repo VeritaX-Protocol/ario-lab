@@ -1,45 +1,49 @@
-# Ejercicio 03: formato del id y su guarda on-chain
+# Ejercicio 03: los ids y cuál va on-chain
 
-**Bloque:** consola | **Dificultad:** baja | **Tiempo:** 1 h | **Depende de:** 01
+**Bloque:** consola | **Dificultad:** media | **Tiempo:** 2 h | **Depende de:** 02
+
+| Ficha | |
+|---|---|
+| Piezas | ArFS, gateway del sandbox |
+| Librería | `ardrive-core-js` |
+| Red | Sandbox |
+| ¿Se ve en ArDrive? | No aplica (ver 10) |
 
 ## Objetivo
 
-Confirmar si el id de lo subido cabe en 32 bytes para guardarlo en el campo `templateId` de una attestation (`bytes32` en EAS, `BytesN<32>` en Stellar) y convertirlo sin pérdida en ambos sentidos.
-
-## Qué vas a entender
-
-- Qué formato tiene el id (largo, alfabeto) y si todos los ids son de 32 bytes.
-- La diferencia entre un item de lote y una transacción directa, si afecta al id.
-- Cómo reconstruir la URL de lectura a partir del valor guardado.
+Distinguir Drive ID, Folder ID, File ID, id de metadatos e id de datos, y confirmar que el **id de datos** sirve como `templateId` (`bytes32` en EAS, `BytesN<32>` en Stellar).
 
 ## Instrucciones para Claude Code
 
-### Archivos a crear
+### Archivos a crear (en `resultados/03-ids/`)
 
-- `resultados/03-formato-id/datos-entrada.json` (ids de varias subidas del 01; anotar origen)
-- `resultados/03-formato-id/src/id.ts` (`idABytes32`, `bytes32AId`)
-- `resultados/03-formato-id/test/id.test.ts`
+- `datos-entrada.json` (ids del 02; si ya caducaron, volver a subir y anotarlo)
+- `src/id.ts` (`idABytes32`, `bytes32AId`)
+- `scripts/versionar.ts` (renombra, mueve y sube una nueva versión del archivo)
+- `test/id.test.ts`
 
 ### Pasos
 
-1. Decodificar los ids guardados (base64url) y comprobar el largo en bytes.
-2. Implementar las dos conversiones con validación: largo exacto, alfabeto válido y rechazo de entradas malformadas.
-3. Prueba de ida y vuelta con ids reales y con casos inválidos (largo incorrecto, caracteres no válidos, vacío).
-4. Construir la URL de lectura desde el valor `bytes32` y comprobar que sirve la misma plantilla.
-5. Anotar el tamaño que ocupa en el campo y qué pasaría si el servicio cambiara el formato del id.
+1. Tabular cada id: formato, largo y qué identifica.
+2. Renombrar y mover el archivo. Comprobar qué ids cambian.
+3. Subir una nueva versión con el mismo nombre. Comprobar qué pasa con el File ID, el id de metadatos y el id de datos.
+4. Comprobar que el id de datos anterior sigue devolviendo el contenido anterior.
+5. Si la librería permite ocultar archivos, ocultarlo y comprobar que el id de datos sigue sirviendo.
+6. Implementar las conversiones a 32 bytes, validando largo y alfabeto, y rechazando entradas malformadas.
+7. Pruebas de ida y vuelta con ids reales y casos inválidos.
 
 ## Criterio de éxito
 
-- Todos los ids reales cumplen el largo de 32 bytes, o se documenta la excepción.
-- Las pruebas pasan, incluidos los casos inválidos.
+- Queda demostrado qué id es estable respecto del contenido.
+- Las conversiones pasan las pruebas, incluidos los casos inválidos, o se documenta por qué el id no mide 32 bytes.
 - `npx tsc --noEmit` pasa.
 
 ## Preguntas de comprensión
 
-1. ¿Qué debe hacer el visor si el `templateId` on-chain no es un id válido?
-2. ¿Por qué guardar el id y no la URL completa?
+1. ¿Qué pasaría con certificados antiguos si on-chain se guardara el File ID?
+2. ¿Qué hace el visor si el `templateId` es inválido o no está registrado?
 3. ¿Qué riesgo hay si alguien emite directo en la cadena con un id arbitrario?
 
 ## Qué anotar
 
-Largo real de los ids, formato de conversión y la decisión sobre el tipo del campo.
+Tabla de ids, qué cambia en cada operación y la decisión sobre el campo on-chain.

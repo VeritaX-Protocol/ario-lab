@@ -1,46 +1,56 @@
-# Ejercicio 06: aislamiento entre entidades
+# Ejercicio 06: registro en el servidor y aislamiento entre entidades
 
-**Bloque:** consola | **Dificultad:** media | **Tiempo:** 2 a 3 h | **Depende de:** 02, 05
+**Bloque:** consola | **Dificultad:** media | **Tiempo:** 3 h | **Depende de:** 02, 05
 
 | Ficha | |
 |---|---|
-| Piezas | Turbo, ArFS |
-| Librería | `ardrive-core-js`, `@ardrive/turbo-sdk` |
+| Piezas | Gateway del sandbox, ArFS |
+| Librería | `ardrive-core-js` (lectura), `@ardrive/turbo-sdk` |
 | Red | Sandbox |
 | ¿Se ve en ArDrive? | No aplica (ver 10) |
 
 ## Objetivo
 
-Demostrar que cada entidad paga **solo sus diseños** y administra **solo su unidad**, usando una wallet de Arweave por entidad.
+Con la subida firmada por la entidad en su navegador, demostrar lo que **sí** hace el servidor: verificar y **registrar** el id de datos de cada plantilla, y garantizar que una entidad no pueda ver ni usar las plantillas de otra **a través de nuestro sistema**. El servidor no tiene llaves.
+
+## Qué vas a entender
+
+- Qué puede comprobar el servidor sin firmar nada: que el id existe, quién lo firmó, su tamaño, su tipo y su hash.
+- Que el aislamiento entre entidades lo impone la plataforma, no el almacenamiento (Arweave es público por id).
+- Qué pasa cuando la entidad pierde su llave.
 
 ## Instrucciones para Claude Code
 
 ### Archivos a crear (en `resultados/06-aislamiento/`)
 
-- `src/entidades.ts` (de una entidad a su wallet, sin llaves en el código)
-- `scripts/escenarios.ts`, `test/entidades.test.ts`, `custodia.md`
+- `src/registro.ts` (registrar una plantilla recibida: `{ entidad, idDatos, billetera }`)
+- `src/acceso.ts` (funciones que reciben siempre la **entidad que consulta**)
+- `scripts/escenarios.ts`, `test/registro.test.ts`, `test/acceso.test.ts`, `limites.md`
 
-### Escenarios
+No se crea un servidor HTTP: bastan funciones y pruebas.
 
-1. A sube una plantilla: solo cambia el saldo o el cupo de A.
-2. B intenta escribir en la unidad de A. Comprobar qué rechaza la librería, qué el servicio y **qué considera válido quien lee la unidad** (el propietario).
-3. Saldo y cupo agotados: error claro, sin pagar con otra wallet.
-4. La aplicación pide subir para B usando por error la wallet de A: el código debe impedirlo.
-5. Ambos comparten el mismo origen de red: observar el efecto del cupo por IP.
-6. A y B usan el mismo SVG: comprobar que cada uno tiene su propio archivo.
+### Registro, paso a paso
 
-> El cupo gratis puede impedir llegar a "saldo insuficiente" con archivos pequeños. Usa un tamaño mayor que el gratuito.
+1. La entidad A sube una plantilla (como en el 02). El servidor recibe solo `{ idDatos, billetera }`.
+2. El servidor lee el item desde el gateway y comprueba: existe, tamaño dentro del tope, tipo `image/svg+xml`, hash SHA-256 calculado por él y **dueño del item = billetera declarada por la entidad**.
+3. Registra `{ entidad, idDatos, hash, billetera, estado }`.
+4. Casos negativos: id inexistente, tamaño excedido, tipo distinto, dueño distinto de la billetera de la entidad, y un id ya registrado por otra entidad (¿se acepta? Documentar la decisión: es público, así que probablemente sí, pero queda a nombre de quien lo registró primero).
 
-### Custodia (documento `custodia.md`)
+### Aislamiento
 
-Comparar las dos opciones de la decisión pendiente, sin decidir:
+1. A y B registran plantillas. Probar que `listar(entidadA)` nunca devuelve las de B, ni `obtener(entidadA, idDeB)`.
+2. Probar que una función sin entidad no compila o falla de forma explícita.
+3. B intenta escribir en la unidad de A en el sandbox. Anotar qué rechaza la librería, qué el servicio y qué considera válido quien lee la unidad (el dueño).
+4. Cada entidad gasta de **su** saldo y **su** cupo, no del de la otra.
+5. El mismo SVG registrado por A y por B: dos registros independientes.
 
-- **La entidad entra a ArDrive** con su llave: qué se le entrega, cómo se recupera y qué puede hacer fuera de la plataforma (subir, renombrar, ocultar).
-- **Solo la plataforma custodia:** cómo se cifran las llaves, quién puede usarlas, respaldo y rotación. Nota: la identidad en Arweave es la dirección, así que cambiar de llave implica otra dirección.
+### Límites (`limites.md`)
 
-### Créditos compartidos (solo investigación)
-
-No son el camino principal: requieren `paidBy` y no se encontró soporte en `ardrive-core-js` 5.1.1. Confirmarlo en la versión instalada y anotarlo.
+Documentar, sin diseñar soluciones:
+- Qué es privado en nuestro sistema y qué sigue siendo público en Arweave (todo lo subido, por id).
+- **Pérdida de llave por la entidad:** pierde sus créditos y la capacidad de gestionar esa unidad. Las plantillas siguen disponibles y los certificados no cambian, porque apuntan al id de datos. Pasos para recuperarse: nueva wallet y unidad, volver a registrar las plantillas por id de datos.
+- **Robo de llave:** qué puede hacer el atacante (gastar el saldo, añadir archivos o versiones en esa unidad) y qué no (alterar lo ya subido ni los certificados).
+- Por qué un id registrado debe quedar ligado a una entidad y no a una billetera, para sobrevivir a un cambio de wallet.
 
 ## Criterio de éxito
 
@@ -50,10 +60,10 @@ No son el camino principal: requieren `paidBy` y no se encontró soporte en `ard
 
 ## Preguntas de comprensión
 
-1. ¿Qué impide que la plataforma, si custodia las llaves, use el saldo equivocado?
-2. ¿Qué pasa si se filtra la llave de una entidad?
-3. ¿Qué opción de custodia recomiendas y por qué?
+1. ¿Qué verifica el servidor que la entidad no podría falsear?
+2. ¿Qué pasa si dos entidades registran el mismo id de datos?
+3. ¿Qué datos mínimos debe guardar el registro para sobrevivir a un cambio de wallet?
 
 ## Qué anotar
 
-Resultados por escenario y recomendación de custodia para que el usuario decida.
+Resultados por escenario, decisión sobre ids repetidos y la lista de límites.

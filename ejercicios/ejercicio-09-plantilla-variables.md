@@ -42,6 +42,11 @@ Validar que las variables de una plantilla corresponden una a una con los campos
 5. Variante sin nombre ni cédula (la vista del QR): esas variables se sustituyen por un texto neutro o se ocultan, sin dejar el placeholder a la vista.
 6. Generar el PDF en el navegador con la opción elegida, y comprobar que incluye el QR o el espacio previsto, sin datos personales en la plantilla original.
 7. Medir el tamaño del PDF resultante y el tiempo de generación.
+8. **Estados de la vista pública (simulados, sin red).** Con un dato de entrada que diga `estado` (`vigente`, `anulado`, `emisor-no-reconocido`, `plantilla-desconocida`), mostrar el banner correspondiente. Comprobar que:
+   - `emisor-no-reconocido` se ve **claramente distinto** de `vigente`, aunque el diseño sea idéntico: un tercero puede copiar la plantilla pública, pero no aparecer en la lista de emisores autorizados;
+   - `plantilla-desconocida` usa un diseño genérico y **no bloquea** la verificación ("no encontrado" no significa "falso");
+   - el dominio de verificación aparece en la vista (el QR debe llevar al dominio oficial).
+   Cómo se decide cada estado (resolver, contrato, base de datos) **no se resuelve aquí**.
 
 ## Criterio de éxito
 
@@ -49,6 +54,7 @@ Validar que las variables de una plantilla corresponden una a una con los campos
 - Los valores con caracteres especiales no rompen ni inyectan nada en el SVG.
 - La vista del QR no muestra nombre ni cédula, y la vista completa sí.
 - El PDF se genera en el navegador.
+- Los cuatro estados de la vista pública se distinguen a simple vista.
 - `npx tsc --noEmit` y las pruebas pasan.
 
 ## Preguntas de comprensión

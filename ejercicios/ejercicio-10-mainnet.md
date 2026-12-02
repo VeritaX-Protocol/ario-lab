@@ -21,7 +21,7 @@ Demostrar el recorrido completo: una plantilla subida por código **se ve en `ap
 - [ ] El SVG es de prueba, sin datos personales, logos ni firmas reales, sin marcas de terceros, y pasó el saneador del 08.
 - [ ] Los nombres de unidad, carpeta, archivo y etiquetas no tienen datos personales.
 - [ ] Cada archivo mide menos del límite gratuito vigente y `getFreeStatus()` confirma cupo suficiente. Si algo tiene costo, **detenerse e informar** el monto.
-- [ ] Se usa una **wallet de Arweave nueva, sin fondos**, solo para este ejercicio, con su respaldo guardado.
+- [ ] Se usa la **identidad que resultó del ejercicio 02, parte B** (por ejemplo una cuenta de MetaMask nueva), **sin fondos y solo para este ejercicio**, con su respaldo guardado. La firma la hace el **usuario en su navegador**: Claude Code no maneja esa llave.
 - [ ] Se mostró al usuario la lista exacta de lo que se publicará (con `dryRun` si existe) y **lo aprobó**.
 
 ## Instrucciones para Claude Code
@@ -29,24 +29,26 @@ Demostrar el recorrido completo: una plantilla subida por código **se ve en `ap
 ### Archivos a crear (en `resultados/10-mainnet/`)
 
 - `src/guarda-mainnet.ts` (exige una variable explícita de confirmación y un tope de gasto de 0 salvo autorización)
-- `scripts/plan.ts` (solo muestra lo que se publicaría), `scripts/publicar.ts`, `scripts/verificar.ts`
+- `scripts/plan.ts` (solo muestra lo que se publicaría), `scripts/verificar.ts`
+- `web/` (la página del ejercicio 02, parte B, copiada y apuntando a mainnet con confirmación explícita)
 - `datos-salida.json`
 
 ### Pasos
 
 1. Ejecutar `plan.ts` y esperar la aprobación.
-2. Crear la unidad pública y la carpeta, y subir **una** plantilla.
-3. Guardar todos los ids.
+2. **El usuario**, desde la página y con su wallet, crea la unidad pública y la carpeta, y sube **una** plantilla. Anotar cada ventana de firma.
+3. Guardar todos los ids que devuelva.
 4. **El usuario** abre `app.ardrive.io` y comprueba que ve la unidad, la carpeta y el archivo. Probar las dos formas:
    - con el enlace de la unidad pública, sin iniciar sesión (verificar que exista esta vía);
    - iniciando sesión con la wallet de prueba (el usuario carga la llave; Claude no la muestra).
 5. Anotar cuánto tardó en aparecer.
 6. Leer por el id de datos desde al menos dos gateways con el código del 07 y verificar el hash.
-7. Volver a comprobar pasados unos días, después del plazo en que caducaría el sandbox.
+7. Registrar el id con la lógica del ejercicio 06 (copiada) y comprobar que el servidor valida el dueño del item contra la wallet declarada.
+8. Volver a comprobar pasados unos días, después del plazo en que caducaría el sandbox.
 
 ## Compra de créditos con USDC (opcional, aparte)
 
-Solo si el usuario lo pide: fondear el **monto mínimo** con USDC en Base hacia la wallet de prueba, para validar lo que el 05 no pudo. Gasta dinero real y los créditos no son reembolsables. Requiere su propia confirmación; el usuario maneja la wallet de Base.
+Solo si el usuario lo pide: fondear el **monto mínimo (USD 5)** con USDC en Base hacia la dirección de la entidad de prueba, para validar con dinero real lo que el 05 solo probó en Base Sepolia. Gasta dinero real (con la comisión de Turbo, unos USD 3,25 llegan como créditos) y los créditos no son reembolsables. Requiere su propia confirmación; el usuario maneja su wallet de Base y firma él mismo.
 
 ## Criterio de éxito
 

@@ -1,46 +1,48 @@
 # ario-lab
 
-**Laboratorio conceptual. No es código de producto.**
+🌐 **English** · [Español](README.es.md)
 
-Ejercicios cortos y desechables para entender cómo guardar **plantillas de certificado (SVG)** en **Arweave** de modo que **se vean en [ArDrive](https://ardrive.io/)**, cuánto cuesta y cómo paga cada entidad solo sus diseños. El objetivo es tener criterio al diseñar el motor propio de [VeritaX Protocol](https://github.com/VeritaX-Protocol), no construir el producto.
+**Conceptual lab. Not product code.** Status: partly done. Arweave became a separate subsystem, [`perpetua`](https://github.com/VeritaX-Protocol/Perpetua); this lab stays as input.
+
+Short, disposable exercises to understand how to store **certificate templates (SVG)** on **Arweave** so that **they show in [ArDrive](https://ardrive.io/)**, what it costs and how each entity pays only for its own designs. The goal is to have judgment when designing the own engine of [VeritaX Protocol](https://github.com/VeritaX-Protocol), not to build the product.
 
 ```
-Navegador de la entidad                              Servidor de VeritaX
-  SVG ─► ardrive-core-js (ArFS) ─► Turbo ─► Arweave ─┬─► app.ardrive.io (la entidad lo ve)
-  firma con la wallet de la entidad                  └─► gateway ar.io ◄── el servidor lee, valida y registra el id
+Entity browser                                       VeritaX server
+  SVG ─► ardrive-core-js (ArFS) ─► Turbo ─► Arweave ─┬─► app.ardrive.io (the entity sees it)
+  signs with the entity wallet                       └─► ar.io gateway ◄── the server reads, validates and records the id
 ```
 
-- **Custodia (etapa 1):** cada entidad guarda su propia llave (MetaMask u otra wallet) y es responsable de su fondeo, en USDC sobre Base o con tarjeta. La plataforma no guarda llaves. Si más adelante conviene cargar con esa complejidad, se analizará aparte.
-- **Librería principal:** `ardrive-core-js`. `@ardrive/turbo-sdk` se usa para cotizar, fondear y como contraste. El [mapa de piezas](LEEME.md#2-mapa-de-piezas-para-no-confundirlas) explica la diferencia entre ArDrive, Turbo y ar.io.
-- **Red:** sandbox de ar.io (testnet, datos efímeros). Solo el ejercicio 10 sube a mainnet, porque lo del sandbox no llega a Arweave real.
-- **Datos:** solo SVG de prueba inventados. Lo subido a Arweave es público por id.
-- **Relacionados:** [eas-lab](https://github.com/VeritaX-Protocol/eas-lab) y [sas-lab](https://github.com/VeritaX-Protocol/sas-lab).
+- **Custody:** the platform does not hold entity keys. The stage-1 decision (each entity signs with MetaMask and funds USDC on Base) was partly replaced on 2026-12-15: the platform prepays Turbo credits and charges the entity in USD credits (Turbo accepts neither Stellar nor XLM). Details in [`perpetua`](https://github.com/VeritaX-Protocol/Perpetua).
+- **Main library:** `ardrive-core-js`. `@ardrive/turbo-sdk` is used to quote, fund and as a contrast. The [parts map](LEEME.md#2-mapa-de-piezas-para-no-confundirlas) explains the difference between ArDrive, Turbo and ar.io.
+- **Network:** ar.io sandbox (testnet, ephemeral data). Only exercise 10 uploads to mainnet, because sandbox data does not reach real Arweave.
+- **Data:** invented test SVGs only. Whatever is uploaded to Arweave is public by id.
+- **Related:** [eas-lab](https://github.com/VeritaX-Protocol/eas-lab) and [sas-lab](https://github.com/VeritaX-Protocol/sas-lab).
 
-Cada ejercicio es un proyecto TypeScript autocontenido en `resultados/NN-nombre/`. Reglas, preparación y plantilla de nota: [LEEME.md](LEEME.md).
+Each exercise is a self-contained TypeScript project in `resultados/NN-name/`. Rules, setup and note template: [LEEME.md](LEEME.md) (Spanish).
 
-## Ejercicios y estado
+## Exercises and status
 
-| # | Ejercicio | Qué se aprende | Red | Estado |
+| # | Exercise | What is learned | Network | Status |
 |---|---|---|---|---|
-| 00 | [Herramientas](ejercicios/ejercicio-00-herramientas.md) | Librerías, wallets de prueba y guarda de red | Sandbox | Hecho · [resultado](resultados/00-herramientas/) |
-| 01 | [Subida directa y firmas](ejercicios/ejercicio-01-subida-turbo.md) | Qué firmas acepta el sandbox y qué falta sin ArFS | Sandbox | Planteado |
-| 02 | [Subida a ArDrive con ArFS](ejercicios/ejercicio-02-ardrive-arfs.md) | Unidad y archivo; **qué identidad es dueña con MetaMask** | Sandbox | Planteado |
-| 03 | [Los ids](ejercicios/ejercicio-03-ids.md) | Cuál va on-chain y plantillas registradas | Sandbox | Planteado |
-| 04 | [Costos](ejercicios/ejercicio-04-costos.md) | Precio, cupo gratis por wallet y saldo del panel | Sandbox y cotización | Planteado |
-| 05 | [Fondeo por la entidad](ejercicios/ejercicio-05-fondeo.md) | Pagar con USDC en Base o con tarjeta | Sandbox y cotización | Planteado |
-| 06 | [Registro y aislamiento](ejercicios/ejercicio-06-aislamiento.md) | Qué valida el servidor sin llaves y cómo se separan las entidades | Sandbox | Planteado |
-| 07 | [Lectura y gateways](ejercicios/ejercicio-07-lectura-gateways.md) | Wayfinder, hash y caché | Sandbox | Planteado |
-| 08 | [Saneador de SVG](ejercicios/ejercicio-08-sanitizador-svg.md) | La plantilla como código no confiable | Sin red | Planteado |
-| 09 | [Plantilla con variables](ejercicios/ejercicio-09-plantilla-variables.md) | Variables, vista previa, PDF y estados de verificación | Sin red | Planteado |
-| 10 | [Prueba final en mainnet](ejercicios/ejercicio-10-mainnet.md) | **Ver la plantilla en ArDrive** | Mainnet | Planteado |
-| 99 | [Cierre](ejercicios/99-cierre.md) | Resumen y decisiones | – | Planteado |
+| 00 | [Tools](ejercicios/ejercicio-00-herramientas.md) | Libraries, test wallets and network guard | Sandbox | Done · [result](resultados/00-herramientas/) |
+| 01 | [Direct upload and signatures](ejercicios/ejercicio-01-subida-turbo.md) | Which signatures the sandbox accepts and what is missing without ArFS | Sandbox | Done · [result](resultados/01-subida-turbo/) |
+| 02 | [Upload to ArDrive with ArFS](ejercicios/ejercicio-02-ardrive-arfs.md) | Drive and file; **which identity owns the item with MetaMask** | Sandbox | Planned |
+| 03 | [The ids](ejercicios/ejercicio-03-ids.md) | Which one goes on-chain and registered templates | Sandbox | Planned |
+| 04 | [Costs](ejercicios/ejercicio-04-costos.md) | Price, free quota per wallet and dashboard balance | Sandbox and quote | Planned |
+| 05 | [Funding by the entity](ejercicios/ejercicio-05-fondeo.md) | Paying with USDC on Base or by card | Sandbox and quote | Planned |
+| 06 | [Registration and isolation](ejercicios/ejercicio-06-aislamiento.md) | What the server validates without keys and how entities are kept apart | Sandbox | Planned |
+| 07 | [Reading and gateways](ejercicios/ejercicio-07-lectura-gateways.md) | Wayfinder, hash and cache | Sandbox | Planned |
+| 08 | [SVG sanitizer](ejercicios/ejercicio-08-sanitizador-svg.md) | The template as untrusted code | No network | Planned |
+| 09 | [Template with variables](ejercicios/ejercicio-09-plantilla-variables.md) | Variables, preview, PDF and verification states | No network | Planned |
+| 10 | [Final mainnet test](ejercicios/ejercicio-10-mainnet.md) | **See the template in ArDrive** | Mainnet | Planned |
+| 99 | [Closing](ejercicios/99-cierre.md) | Summary and decisions | – | Planned |
 
-**Ruta sugerida:** 00 → 01 → 02 → 03 → 04 → 05 → 06 → 07; 08 → 09 en cualquier momento; 10 y 99 al final.
+**Suggested route:** 00 → 01 → 02 → 03 → 04 → 05 → 06 → 07; 08 → 09 at any time; 10 and 99 last.
 
-## Estado
+## Status
 
-El ejercicio 00 está hecho y pendiente de revisión. Los demás solo están planteados. La carpeta de cada ejercicio se crea al empezarlo.
+Exercises 00 and 01 have results (01 ran on 2026-12-02 in the sandbox: it accepts both Arweave and EVM signatures; the owner of an EVM signature is a hash of the public key, not the 0x address). The rest are only planned. Each exercise folder is created when it starts.
 
-## Fuera de este laboratorio
+## Outside this lab
 
-El motor, el back office, la base de datos de producto, el cifrado de datos personales, la política de intentos de verificación, la lista de emisores autorizados (resolver o contrato), una rampa de pago propia, la custodia de llaves por la plataforma y la interfaz web de producto.
+The engine, the back office, the product database, encryption of personal data, the verification-attempt policy, the list of authorized issuers (resolver or contract), a payment ramp of our own, key custody by the platform and the product web interface.

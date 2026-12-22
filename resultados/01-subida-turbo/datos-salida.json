@@ -1,0 +1,38 @@
+[
+  {
+    "tipo": "arweave",
+    "repeticion": 1,
+    "id": "XQaO6XAzpUBK2Zt8sh5FDWmvxM6IKILEZUSINDFJLgQ",
+    "owner": "64p1grynjOjLKs-ZRC9jS8Ze2V7ido53f-R2lSxg57g",
+    "winc": "0",
+    "bytes": 1146,
+    "momento": "2026-12-02T22:04:09.968Z"
+  },
+  {
+    "tipo": "evm",
+    "repeticion": 1,
+    "id": "DEOROFn0AXg2B_vbyKaVDsiSyfoEjTr0o8g4nMBmvnQ",
+    "owner": "dR4iMRS2zdHGIWUMT30kLuFNV6RZMFlK2xEw0wvcGbY",
+    "winc": "0",
+    "bytes": 1146,
+    "momento": "2026-12-02T22:04:28.800Z"
+  },
+  {
+    "tipo": "arweave",
+    "repeticion": 2,
+    "id": "eNuTzKobj9jG5vkVEyEuQFv_qUfHCWdWxJIpNWvTJJw",
+    "owner": "64p1grynjOjLKs-ZRC9jS8Ze2V7ido53f-R2lSxg57g",
+    "winc": "0",
+    "bytes": 1146,
+    "momento": "2026-12-02T22:05:14.393Z"
+  },
+  {
+    "tipo": "evm",
+    "repeticion": 2,
+    "id": "DEOROFn0AXg2B_vbyKaVDsiSyfoEjTr0o8g4nMBmvnQ",
+    "owner": "dR4iMRS2zdHGIWUMT30kLuFNV6RZMFlK2xEw0wvcGbY",
+    "winc": "0",
+    "bytes": 1146,
+    "momento": "2026-12-02T22:05:22.590Z"
+  }
+]
